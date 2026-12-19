@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paras Makwana · Java Backend Developer | DevFolio X</title>
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+  } catch { /* Storage may be disabled in private browsing. */ }
+</script>
+<style>
+* { box-sizing:border-box }
+:root {
+  color-scheme:dark;
+  --base:#080912; --ink:#f7f7ff; --muted:#b0b2c8; --accent:#b39aff;
+  --panel:rgba(23,24,42,.68); --line:#ffffff1c; --soft:#ffffff08;
+  --green:#50e6ac; --sky:#6cabff; --orange:#ff9461; --shadow:#0002;
+}
+[data-theme=light] {
+  color-scheme:light;
+  --base:#f3f4ff; --ink:#161732; --muted:#505572; --accent:#6941cd;
+  --panel:#ffffffbf; --line:#34336a26; --soft:#6365bc0a;
+  --green:#007751; --sky:#1665be; --orange:#bf450e; --shadow:#403d870d;
+}
+body {
+  margin:0; min-height:100vh; color:var(--ink);
+  background:radial-gradient(ellipse at 80% 25%,#6336dc20,transparent 50%),
+    radial-gradient(ellipse at 5% 50%,#3358c419,transparent 48%),var(--base);
+  font:16px/1.55 "Segoe UI",Arial,sans-serif;
+  transition:background-color .3s,color .3s;
+}
+.wrap { width:min(1100px,90%); margin:auto }
+header,footer,.row,.actions,.tools,.brand,.status,h2,.tile {
+  display:flex; align-items:center; gap:10px;
+}
+header,footer,.row { justify-content:space-between }
+header { height:96px }
+.brand { font-size:23px; font-weight:700; letter-spacing:-1px; gap:4px }
+.brand svg { width:37px; height:37px; margin-right:6px; color:var(--accent); stroke-width:2.4 }
+.brand span { color:var(--accent) }
+svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.tools,footer { color:var(--muted); font-size:14px }
+time { font:14px Consolas,monospace; color:var(--ink) }
+.tools button { margin-left:14px }
+button,a { color:inherit; cursor:pointer; text-decoration:none; transition:transform .22s,background-color .22s,box-shadow .22s }
+button,.linkedin {
+  font:600 15px "Segoe UI",Arial,sans-serif; border:1px solid var(--line);
+  background:var(--soft); border-radius:12px; padding:0 21px; height:48px;
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+}
+button:hover,.linkedin:hover { transform:translateY(-2px); background-color:#907aff22 }
+button:active,.linkedin:active { transform:scale(.97) }
+:focus-visible { outline:3px solid var(--sky); outline-offset:4px }
+.square { width:44px; height:44px; padding:0; border-radius:50% }
+#moon,[data-theme=light] #sun { display:none }
+[data-theme=light] #moon { display:block }
+.hero,article {
+  background:var(--panel); backdrop-filter:blur(16px); border:1px solid var(--line);
+  box-shadow:0 16px 46px var(--shadow),inset 0 1px #ffffff06;
+}
+.hero {
+  position:relative; isolation:isolate; overflow:hidden; border-radius:30px;
+  padding:clamp(36px,5vw,62px); margin-top:14px;
+  background:radial-gradient(ellipse 49% 100% at 77% 49%,#7548ed36,transparent),
+    linear-gradient(120deg,#5469e009,transparent 55%,#5236ba1f),var(--panel);
+}
+canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
+.status {
+  width:fit-content; padding:6px 13px; border-radius:30px; font-weight:600;
+  color:var(--green); background:#15cb910e; border:1px solid #15cb9138; font-size:13px;
+}
+.status::before { content:""; width:8px; height:8px; background:currentColor; border-radius:50%; animation:pulse 2.5s infinite }
+@keyframes pulse { 0% { box-shadow:0 0 0 0 #30dfa984 } 80%,100% { box-shadow:0 0 0 7px transparent } }
+h1 { margin:22px 0 5px; font-size:clamp(42px,5.7vw,72px); line-height:1.1; letter-spacing:-.057em }
+.role { color:var(--accent); font-size:clamp(22px,2.4vw,30px); font-weight:600; letter-spacing:-.03em }
+p { color:var(--muted); margin:0 }
+.intro { max-width:min(455px,54%); margin:14px 0 30px; font-size:17px; line-height:1.65 }
+.actions { gap:14px }
+#copy { color:white; background:linear-gradient(115deg,#694bf4,#8543df); box-shadow:0 6px 24px #693bff40 }
+#copy:hover { box-shadow:0 6px 28px #825dff77 }
+.linkedin svg:last-child { width:16px }
+.orbit {
+  position:absolute; right:6%; top:50%; transform:translateY(-50%);
+  width:33%; aspect-ratio:1; border-radius:50%; border:1px solid #a08aff46;
+  display:grid; place-items:center;
+}
+.orbit::before,.orbit::after {
+  content:""; position:absolute; inset:9%; border:1px dashed #aa92ff66; border-radius:50%;
+}
+.orbit::after { inset:17%; border:1px solid #aca2ff66; box-shadow:0 0 50px #784bff45 }
+.avatar {
+  display:grid; place-items:center; width:55%; aspect-ratio:1; border-radius:50%;
+  color:white; font:bold clamp(48px,6vw,78px) "Segoe UI",sans-serif; letter-spacing:-.06em; padding-right:4px;
+  background:radial-gradient(ellipse at 30% 0%,#a49bff88,transparent 57%),
+    linear-gradient(145deg,#494fbf,#36207a 64%,#8246ec);
+  box-shadow:inset 0 0 22px #c5baff99,0 0 0 6px #9c80ff25,0 0 42px #7454ff99;
+  border:2px solid #cdc4ff;
+}
+.tile {
+  position:absolute; z-index:1; justify-content:center; width:16%; aspect-ratio:1;
+  border-radius:28%; background:linear-gradient(135deg,#474075,#1a1937);
+  border:1px solid #ad9dff80; color:#c1abff; box-shadow:0 8px 25px #10094355,inset 0 1px #fff3;
+}
+.tile svg { width:54%; height:54% }
+.code { left:3%; top:10%; transform:rotate(-12deg) }
+.db { right:-5%; top:32%; transform:rotate(10deg); color:#92c9ff }
+.term { left:16%; bottom:-1%; transform:rotate(9deg) }
+.star { position:absolute; width:7px; height:7px; border-radius:50%; background:#ddd6ff; box-shadow:0 0 10px 3px #805bff }
+h2 { margin:38px 0 19px; font-size:26px; letter-spacing:-.04em }
+h2 svg { color:var(--accent); width:26px; height:26px }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px }
+article { padding:26px; border-radius:21px; transition:.25s; background:linear-gradient(125deg,color-mix(in srgb,currentColor 5%,transparent),transparent 65%),var(--panel) }
+article:hover { transform:translateY(-5px); border-color:currentColor; box-shadow:0 10px 35px var(--shadow) }
+article svg { width:50px; height:50px; padding:9px; border-radius:14px; background:color-mix(in srgb,currentColor 11%,transparent); transition:transform .25s }
+article:hover svg { transform:rotate(-6deg) scale(1.06) }
+h3 { display:flex; align-items:center; gap:15px; margin:0 0 16px; font-size:21px; letter-spacing:-.03em }
+h3 span { color:var(--ink) }
+article p { font-size:15px; line-height:1.65 }
+footer { margin-top:38px; border-top:1px solid var(--line); padding:23px 0 28px }
+footer a { display:flex; gap:9px; align-items:center; min-height:44px }
+footer a:hover { color:var(--accent) }
+footer .row { gap:26px }
+@media(max-width:950px) {
+  .grid { gap:12px } article { padding:19px } h3 { gap:10px; font-size:19px }
+  .orbit { right:5% }
+}
+@media(max-width:760px) {
+  header { height:76px } .brand { font-size:19px } .brand svg { width:28px; margin-right:2px }
+  .tools { gap:6px } .tools button { margin-left:3px } time { font-size:12px }
+  .tools>svg { display:none }
+  .hero { margin-top:4px; padding:30px 16px; text-align:center; border-radius:24px }
+  .orbit { position:relative; width:min(68%,235px); right:auto; top:auto; transform:none; margin:0 auto 26px }
+  .status { margin:auto; font-size:12px }
+  h1 { margin-top:15px; font-size:clamp(31px,9.1vw,50px) }
+  .role { font-size:clamp(19px,5vw,24px) }
+  .intro { max-width:425px; margin:12px auto 22px; font-size:15px }
+  .actions { justify-content:center; gap:9px; flex-wrap:wrap }
+  .actions>* { padding:0 12px; font-size:14px; gap:7px }
+  .grid { grid-template-columns:1fr } h2 { margin:28px 0 15px; font-size:23px }
+  h3 { margin-bottom:10px }
+  footer .row { flex-direction:column; align-items:flex-start; gap:0 }
+}
+@media(max-width:370px) { .actions>* { width:100% } .brand { font-size:16px } .brand svg { width:22px } }
+#toast { position:fixed; bottom:24px; left:50%; transform:translate(-50%,10px); opacity:0; pointer-events:none; transition:.25s; background:var(--ink); color:var(--base); padding:12px 19px; border-radius:14px; width:max-content; max-width:90%; font-size:14px }
+#toast.show { opacity:1; transform:translate(-50%,0) }
+@media(prefers-reduced-motion:reduce) { * ,*::before { animation:none!important; transition:none!important } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><svg viewBox="0 0 24 24"><path d="m6 6-5 6 5 6M18 6l5 6-5 6M15 3 9 21"/></svg>DevFolio <span>X</span></div>
+  <div class="tools">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+    <time title="Your local time"></time>
+    <button class="square" id="theme" aria-label="Toggle light mode">
+      <svg id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      <svg id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <canvas aria-hidden="true"></canvas>
+    <div class="orbit" aria-hidden="true">
+      <div class="avatar">PM</div>
+      <div class="tile code"><svg viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 3 9 21"/></svg></div>
+      <div class="tile db"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg></div>
+      <div class="tile term"><svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg></div>
+      <i class="star" style="top:4%;right:28%"></i><i class="star" style="left:9%;top:49%"></i><i class="star" style="bottom:11%;right:17%"></i>
+    </div>
+    <div class="status">Open to Opportunities</div>
+    <h1 id="name">Paras Makwana</h1>
+    <div class="role">Java Backend Developer</div>
+    <p class="intro">I build reliable APIs and backend services with Java, Spring Boot, and MySQL.</p>
+    <div class="actions">
+      <button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copy Email</button>
+      <!-- Placeholder URL: replace with Paras's verified LinkedIn profile before publishing. -->
+      <a class="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="Placeholder link to LinkedIn homepage" aria-label="LinkedIn homepage (placeholder, opens in new tab)">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none;fill:currentColor"><path fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2M5 9h3v10H5zm1.5-4.7a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 1 0 0-3.4M10 9v10h3v-5.3c0-2.8 3.2-3 3.2 0V19h3v-6c0-5-4.5-4.9-6.2-2.7V9Z"/></svg>
+        LinkedIn<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </div>
+  </section>
+  <section aria-labelledby="stack">
+    <h2 id="stack"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg>Tech Stack</h2>
+    <div class="grid">
+      <article style="color:var(--orange)">
+        <h3><svg viewBox="0 0 32 32"><path d="M16 2c3 4-10 5-3 11m8-7c-3 2-7 3-4 7M5 15q9 3 18 0l-2 8q-7 4-14 0ZM24 16c7-2 4 6-2 6M3 26q10 6 24 0"/></svg><span>Java</span></h3>
+        <p>I use object-oriented design to keep business logic clear and testable.</p>
+      </article>
+      <article style="color:var(--green)">
+        <h3><svg viewBox="0 0 32 32"><path d="M4 26C-2 5 21 10 28 3c3 21-8 29-22 23M3 29c6-10 16-8 22-20"/></svg><span>Spring Boot</span></h3>
+        <p>I build REST APIs with input validation and consistent error handling.</p>
+      </article>
+      <article style="color:var(--sky)">
+        <h3><svg viewBox="0 0 32 32"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18a11 4 0 0 0 22 0V7M5 16a11 4 0 0 0 22 0"/></svg><span>MySQL</span></h3>
+        <p>I design relational schemas and tune SQL queries for faster data access.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="row">
+    <div class="row" style="flex-direction:row;gap:8px"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>India</div>
+    <a href="mailto:parasmk07@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span id="email">parasmk07@gmail.com</span></a>
+  </div>
+  <button class="square" id="top" aria-label="Scroll to top"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const root = document.documentElement;
+const theme = document.querySelector('#theme');
+function updateThemeButton() {
+  theme.setAttribute('aria-pressed', root.dataset.theme === 'light');
+}
+updateThemeButton();
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  updateThemeButton();
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+};
+
+const clock = document.querySelector('time');
+function tick() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = now.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+}
+tick();
+setInterval(tick, 1000);
+
+const toast = document.querySelector('#toast');
+let hideTimer;
+function notify(message) {
+  clearTimeout(hideTimer);
+  toast.textContent = message;
+  toast.classList.add('show');
+  hideTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+document.querySelector('#copy').onclick = async () => {
+  const email = document.querySelector('#email').textContent;
+  try {
+    await navigator.clipboard.writeText(email);
+    notify('Email copied to clipboard');
+  } catch {
+    // Allow manual copying when the browser blocks clipboard access.
+    window.prompt('Copy my email address', email);
+  }
+};
+document.querySelector('#top').onclick = () => {
+  window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  theme.focus({preventScroll:true});
+};
+
+// Static wave lines and starlight, redrawn only when the hero resizes.
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+new ResizeObserver(() => {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const scale = Math.min(devicePixelRatio, 2);
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  ctx.scale(scale, scale);
+  const mobile = matchMedia('(max-width:760px)').matches;
+  const start = mobile ? 0 : w * .36;
+  const height = mobile ? 280 : h;
+  const gradient = ctx.createLinearGradient(start,0,w,0);
+  gradient.addColorStop(0, mobile ? '#598cff55' : '#598cff00');
+  gradient.addColorStop(.4,'#548aff66');
+  gradient.addColorStop(1,'#aa62ff88');
+  ctx.strokeStyle = gradient;
+  ctx.lineWidth = .8;
+  for (let i=0; i<32; i++) {
+    const t = i/31;
+    ctx.beginPath();
+    ctx.moveTo(start, height*(.83+t*.23));
+    ctx.bezierCurveTo(start+(w-start)*.46,height*(1.16-t*.83),
+                      w*.79,height*(.34+t*1.2), w,height*(.67-t*.37));
+    ctx.stroke();
+  }
+  for (let i=1; i<160; i++) {
+    ctx.fillStyle = i%4 ? '#9d99ff66' : '#aeaaffb0';
+    ctx.beginPath();
+    ctx.arc(start+(w-start)*((i*.61803)%1),height*((i*i*.3721)%1),i%5===0?1.3:.7,0,Math.PI*2);
+    ctx.fill();
+  }
+}).observe(canvas);
+</script>
+</body>
+</html>
